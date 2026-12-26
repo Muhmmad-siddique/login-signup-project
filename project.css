@@ -1,0 +1,391 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #23242a;
+}
+
+/* Main Box */
+
+.box {
+    position: relative;
+    width: 380px;
+    min-height: 480px;
+    background: #1c1c1c;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Animated Borders */
+
+.box::before,
+.box::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 380px;
+    height: 480px;
+    background: linear-gradient(
+        0deg,
+        transparent,
+        transparent,
+        #45f3ff,
+        #45f3ff,
+        #45f3ff
+    );
+    transform-origin: bottom right;
+    animation: animate 20s linear infinite;
+    z-index: 1;
+}
+
+.box::after {
+    animation-delay: -3s;
+}
+
+.borderline {
+    position: absolute;
+    inset: 0;
+}
+
+.borderline::before,
+.borderline::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 380px;
+    height: 480px;
+    background: linear-gradient(
+        0deg,
+        transparent,
+        transparent,
+        #ff2770,
+        #ff2770,
+        #ff2770
+    );
+    transform-origin: bottom right;
+    animation: animate 20s linear infinite;
+    z-index: 1;
+}
+
+.borderline::before {
+    animation-delay: -1.5s;
+}
+
+.borderline::after {
+    animation-delay: -4.5s;
+}
+
+/* Animation */
+
+@keyframes animate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Forms */
+
+.box form {
+    position: absolute;
+    inset: 4px;
+    background: #222;
+    padding: 35px 30px;
+    border-radius: 8px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    transition: 0.4s ease;
+    overflow-y: auto;
+}
+
+.box form.hidden {
+    display: none !important;
+}
+
+/* Heading */
+
+.box form h2 {
+    color: #fff;
+    font-weight: 500;
+    text-align: center;
+    letter-spacing: 0.1em;
+    margin-bottom: 5px;
+}
+
+/* Input Box */
+
+.box form .inputBox {
+    position: relative;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.box form .inputBox input {
+    position: relative;
+    width: 100%;
+    padding: 20px 10px 10px;
+    background: transparent;
+    outline: none;
+    border: none;
+    box-shadow: none;
+    color:rgb(24, 22, 22);
+    font-size: 1em;
+    letter-spacing: 0.05em;
+    transition: 0.5s;
+    z-index: 10;
+}
+
+.box form .inputBox span {
+    position: absolute;
+    padding: 20px 0px 10px;
+    left: 0;
+    pointer-events: none;
+    color: #8f8f8f;
+    font-size: 1em;
+    letter-spacing: 0.05em;
+    transition: 0.5s;
+}
+
+.box form .inputBox input:valid ~ span,
+.box form .inputBox input:focus ~ span {
+    color: #fff;
+    font-size: 0.75em;
+    transform: translateY(-34px);
+}
+
+.box form .inputBox i {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: 0.5s;
+    pointer-events: none;
+}
+
+.box form .inputBox input:valid ~ i,
+.box form .inputBox input:focus ~ i {
+    height: 44px;
+}
+
+/* Links */
+
+.box form .links {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.box form .links a {
+    margin: 10px 0;
+    font-size: 0.75em;
+    color: #8f8f8f;
+    text-decoration: none;
+}
+
+.box form .links a:hover {
+    color: #fff;
+}
+
+/* Submit Button */
+
+.box form input[type="submit"] {
+    border: none;
+    outline: none;
+    padding: 9px 15px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.9em;
+    border-radius: 24px;
+    font-weight: 600;
+    width: 130px;
+    margin-top: 15px;
+    color: #222;
+}
+
+.box form input[type="submit"]:active {
+    opacity: 0.8;
+}
+
+/* Signup Form */
+
+#signupForm {
+    padding-top: 25px;
+}
+
+#signupForm .inputBox {
+    margin-top: 20px;
+}
+
+/* Responsive */
+
+@media (max-width: 420px) {
+    .box {
+        width: 95%;
+    }
+
+    .box form {
+        padding: 30px 25px;
+    }
+}
+
+
+/* Fix all forms visibility and positioning */
+
+.box form {
+    position: absolute;
+    inset: 4px;
+    width: auto;
+    z-index: 2;
+    background: #222;
+}
+
+/* Hide inactive forms */
+
+.box form.hidden {
+    display: none !important;
+}
+
+/* Show active forms */
+
+.box form:not(.hidden) {
+    display: flex;
+}
+
+
+
+/* DASHBOARD DESIGN */
+
+.dashboard {
+    width: 380px;
+    min-height: 420px;
+    background: #222;
+    border: 2px solid #45f3ff;
+    border-radius: 10px;
+    padding: 35px 25px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 0 20px rgba(69, 243, 255, 0.2);
+}
+
+.dashboard h1 {
+    color: #45f3ff;
+    margin-bottom: 15px;
+}
+
+.dashboard h2 {
+    color: #ff2770;
+    margin-bottom: 15px;
+}
+
+.dashboard p {
+    color: #ccc;
+    margin: 12px 0;
+}
+
+.dashboard-content {
+    background: #1c1c1c;
+    border-radius: 8px;
+    padding: 25px 10px;
+    margin-top: 30px;
+}
+
+.dashboard-content h3 {
+    color: #45f3ff;
+    margin-bottom: 15px;
+}
+
+#logoutBtn {
+    margin-top: 25px;
+    padding: 12px 35px;
+    border: none;
+    border-radius: 25px;
+    background: #ff2770;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#logoutBtn:hover {
+    background: #45f3ff;
+    color: #222;
+}
+
+.dashboard.hidden {
+    display: none !important;
+}
+
+@media (max-width: 420px) {
+    .dashboard {
+        width: 95%;
+    }
+}
+
+
+/* PROFILE SECTION */
+.profile-section {
+    margin: 25px 0;
+    padding: 20px;
+    text-align: center;
+    background: #1c1c1c;
+    border: 1px solid #00eeff;
+    border-radius: 10px;
+}
+
+.profile-section img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid #00eeff;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+.profile-section input[type="file"] {
+    width: 100%;
+    color: white;
+    margin: 10px 0;
+}
+
+.profile-section h3 {
+    color: #00eeff;
+    margin: 15px 0;
+}
+
+.profile-section button {
+    padding: 10px 22px;
+    color: #23242a;
+    background: #00eeff;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.profile-section button:hover {
+    background: #ff2770;
+    color: white;
+    box-shadow: 0 0 15px #ff2770;
+}
+
